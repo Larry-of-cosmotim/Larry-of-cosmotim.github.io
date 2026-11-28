@@ -17,7 +17,9 @@ required.
 
 ```
 index.html              landing page, links to each plan
-travel/japan/index.html Japan 2026 trip dashboard (Dec 4-20, 2026)
+travel/japan/index.html             Japan 2026 public trip outline and major to-do list
+travel/japan/tokyo-stay/index.html  General Tokyo neighborhood planning
+travel/japan/karaoke/index.html     General karaoke research
 ```
 
 Add a new page as `<topic>/index.html` so it gets a clean URL
