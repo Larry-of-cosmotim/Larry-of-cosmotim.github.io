@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Private-in-the-browser interactive planner for building a flexible Tokyo day itinerary.">
+<meta name="robots" content="noindex,nofollow">
+<title>Tomorrow's Plan · Japan 2026</title>
+<style>
+:root{color-scheme:light;--ink:#192127;--muted:#667178;--paper:#f7f3ea;--panel:#fffdf8;--line:#d9d2c4;--red:#c63d32;--blue:#2e6070;--gold:#d2a33b;--green:#42765a;--purple:#725380;--shadow:0 14px 35px rgba(51,43,31,.09);--radius:18px}
+[data-theme="dark"]{color-scheme:dark;--ink:#f4efe4;--muted:#b8b3aa;--paper:#171918;--panel:#222523;--line:#3e433f;--red:#ef766b;--blue:#7fb3c1;--gold:#e2bd61;--green:#87bd98;--purple:#b496c2;--shadow:0 14px 35px rgba(0,0,0,.24)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(circle at 92% 0%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 28rem),linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--paper) 94%,var(--blue)));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}button,input,select{font:inherit}button{color:inherit}a{color:var(--blue);text-underline-offset:3px}a:hover{color:var(--red)}.shell{width:min(1180px,calc(100% - 32px));margin:auto}.eyebrow{margin:0 0 9px;color:var(--red);font-size:.75rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+.topbar{position:sticky;top:0;z-index:50;border-bottom:1px solid color-mix(in srgb,var(--line) 78%,transparent);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px)}.topbar-inner{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:850}.seal{display:grid;width:34px;height:34px;place-items:center;border-radius:50%;color:#fff;background:var(--red);font-size:.72rem}.nav{display:flex;align-items:center;gap:5px}.nav a,.nav button{border:0;border-radius:999px;padding:8px 11px;color:var(--muted);background:transparent;text-decoration:none;cursor:pointer}.nav a:hover,.nav button:hover{color:var(--ink);background:var(--panel)}
+.hero{padding:70px 0 34px}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end}h1{max-width:800px;margin:0;font-size:clamp(3rem,7vw,6rem);line-height:.92;letter-spacing:-.07em}h1 span{color:var(--red)}.lead{max-width:760px;margin:24px 0 0;color:var(--muted);font-size:1.08rem}.privacy{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}.privacy strong{display:block;margin-bottom:5px}.privacy p{margin:0;color:var(--muted);font-size:.88rem}
+section{padding:48px 0;scroll-margin-top:72px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:23px}h2{margin:0;font-size:clamp(2rem,4vw,3.5rem);line-height:1;letter-spacing:-.055em}.section-note{max-width:510px;margin:0;color:var(--muted)}.settings{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}.field label{display:block;margin-bottom:5px;color:var(--muted);font-size:.76rem;font-weight:800}.field input,.field select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;color:var(--ink);background:var(--paper)}.field small{display:block;margin-top:5px;color:var(--muted)}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:start}.panel{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--panel);box-shadow:var(--shadow)}.panel-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:14px}.panel h3{margin:0;font-size:1.18rem}.panel-head p{margin:2px 0 0;color:var(--muted);font-size:.8rem}.count{display:grid;min-width:31px;height:31px;place-items:center;border-radius:99px;color:var(--panel);background:var(--ink);font-size:.78rem;font-weight:850}
+.spot-list,.plan-box{display:grid;gap:10px;min-height:132px}.plan-box{border:2px dashed var(--line);border-radius:15px;padding:11px;transition:border-color .15s,background .15s}.plan-box.drag-over,.spot-list.drag-over{border-color:var(--red);background:color-mix(in srgb,var(--red) 6%,transparent)}.spot-card{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper);cursor:grab;box-shadow:0 4px 13px rgba(40,35,25,.04)}.spot-card:active{cursor:grabbing}.spot-card.dragging{opacity:.42}.handle{color:var(--muted);font-size:1.05rem}.spot-name{font-weight:850}.spot-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.mini-pill{border-radius:999px;padding:3px 8px;color:var(--muted);background:color-mix(in srgb,var(--line) 55%,transparent);font-size:.7rem;font-weight:750}.mini-pill.bearing{color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent)}.mini-pill.hours{color:var(--green);background:color-mix(in srgb,var(--green) 10%,transparent)}.move-button{min-width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--panel);cursor:pointer;font-weight:900}.move-button:hover{border-color:var(--red);color:var(--red)}.empty{display:grid;min-height:106px;place-items:center;padding:20px;color:var(--muted);text-align:center;font-size:.86rem}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.button{border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:var(--panel);cursor:pointer;font-weight:800}.button:hover{border-color:var(--ink)}.button.primary{border-color:var(--red);color:#fff;background:var(--red)}.button.secondary{border-color:var(--blue);color:#fff;background:var(--blue)}.button.ghost{color:var(--muted);background:transparent}.helper{margin:13px 0 0;color:var(--muted);font-size:.78rem}
+.output-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:17px;align-items:start}.output-empty{padding:30px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);text-align:center}.result-title{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:15px}.result-title h3{margin:0;font-size:1.4rem}.result-title p{margin:3px 0 0;color:var(--muted);font-size:.84rem}.day-length{border-radius:999px;padding:6px 10px;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);font-size:.75rem;font-weight:850;white-space:nowrap}.timeline{display:grid;gap:0}.timeline-row{display:grid;grid-template-columns:70px 18px 1fr;gap:11px;min-height:72px}.timeline-time{padding-top:2px;font-size:.78rem;font-weight:850}.timeline-line{position:relative}.timeline-line:before{content:"";position:absolute;top:7px;bottom:-7px;left:7px;width:2px;background:var(--line)}.timeline-row:last-child .timeline-line:before{display:none}.timeline-line:after{content:"";position:absolute;top:5px;left:2px;width:12px;height:12px;border:2px solid var(--panel);border-radius:50%;background:var(--red);box-shadow:0 0 0 1px var(--red)}.timeline-copy b{display:block}.timeline-copy span{display:block;color:var(--muted);font-size:.8rem}.transit-note{margin-top:3px!important;color:var(--blue)!important;font-size:.72rem!important}.todo-list{display:grid;gap:0}.todo-item{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.todo-item:first-child{border-top:0}.todo-item input{width:18px;height:18px;margin-top:3px;accent-color:var(--red)}.todo-item span{color:var(--muted);font-size:.87rem}.todo-item:has(input:checked) span{opacity:.55;text-decoration:line-through}.todo-item strong{color:var(--ink)}.budget{margin:13px 0;border-radius:14px;padding:15px;color:var(--panel);background:var(--ink)}.budget b{display:block;font-size:1.3rem}.budget span{font-size:.76rem;opacity:.76}.analysis{margin-top:17px;border-left:4px solid var(--gold);padding:15px 17px;background:color-mix(in srgb,var(--gold) 10%,transparent)}.analysis h3{margin:0 0 8px}.analysis ul{margin:0;padding-left:19px;color:var(--muted)}.analysis li+li{margin-top:6px}.verdict{display:inline-flex;margin-bottom:8px;border-radius:999px;padding:5px 9px;font-size:.72rem;font-weight:900}.verdict.good{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}.verdict.warn{color:#8a6517;background:color-mix(in srgb,var(--gold) 18%,transparent)}.sources{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.75rem}.sources a{display:inline-block;margin:3px 10px 0 0}
+footer{padding:45px 0 70px;color:var(--muted);font-size:.79rem}footer .shell{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:22px}
+@media(max-width:900px){.hero-grid,.output-grid{grid-template-columns:1fr}.settings{grid-template-columns:1fr 1fr}.nav a:not(:first-child){display:none}}
+@media(max-width:680px){.shell{width:min(100% - 22px,1180px)}.hero{padding-top:48px}.builder,.settings{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.spot-card{grid-template-columns:auto 1fr auto}.panel{padding:15px}.result-title{display:block}.day-length{display:inline-flex;margin-top:8px}footer .shell{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell topbar-inner"><div class="brand"><span class="seal">JP</span>Tomorrow's plan</div><nav class="nav" aria-label="Page navigation"><a href="../">← Trip outline</a><a href="#builder">Build</a><a href="#result">Created plan</a><button id="themeToggle" type="button">◐ Theme</button></nav></div></header>
+<main>
+<section class="hero"><div class="shell"><div class="hero-grid"><div><p class="eyebrow">Interactive Tokyo day builder</p><h1>Build <span>tomorrow</span>, one stop at a time.</h1><p class="lead">Drag places into the plan box, change their order, then create a timed route. “Rearrange” uses opening hours, daylight, district clusters, and evening-friendly activities to suggest a better order.</p></div><aside class="privacy"><strong>Privacy-safe by design</strong><p>The page uses Tokyo Station as a neutral starting point and stores choices only in this browser. It never asks for or publishes the Airbnb address. Travel times are planning estimates—check live navigation before leaving.</p></aside></div></div></section>
+<section id="builder"><div class="shell"><div class="section-head"><div><p class="eyebrow">Step 1 · Assemble the day</p><h2>Plan builder</h2></div><p class="section-note">Every block shows estimated transit from the neutral Tokyo Station base and its approximate bearing. Drag on desktop; use + and − on mobile.</p></div>
+<div class="settings">
+<div class="field"><label for="planDate">Plan date</label><input id="planDate" type="date"></div>
+<div class="field"><label for="startTime">Start from Tokyo Station</label><input id="startTime" type="time" value="09:00"></div>
+<div class="field"><label for="weather">Forecast</label><select id="weather"><option value="unknown">Not checked yet</option><option value="clear">Clear / mostly clear</option><option value="cloudy">Cloudy</option><option value="rain">Rain likely</option><option value="snow">Snow / icy</option></select><small><a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=130000" target="_blank" rel="noopener">Check official JMA forecast ↗</a></small></div>
+<div class="field"><label for="pace">Pace</label><select id="pace"><option value="relaxed">Relaxed</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select><small>Adjusts time at each stop.</small></div>
+</div>
+<div class="builder">
+<article class="panel"><div class="panel-head"><div><h3>Available blocks</h3><p>Drag or tap + to add</p></div><span class="count" id="poolCount">0</span></div><div class="spot-list" id="spotPool" aria-label="Available places"></div><p class="helper">Transit and hours are approximate and can change on holidays. Restaurant queues are not included automatically.</p></article>
+<article class="panel"><div class="panel-head"><div><h3>Tomorrow box</h3><p>Drop blocks here and reorder them</p></div><span class="count" id="draftCount">0</span></div><div class="plan-box" id="planBox" aria-label="Draft itinerary" aria-live="polite"></div><div class="actions"><button class="button primary" id="createPlan" type="button">Create</button><button class="button secondary" id="rearrangePlan" type="button">Rearrange</button><button class="button" id="examinePlan" type="button">Examine</button><button class="button ghost" id="retryPlan" type="button">Retry</button></div><p class="helper">Create keeps your chosen order. Rearrange optimizes the blocks already in this box. Retry clears the draft and starts over.</p></article>
+</div></div></section>
+<section id="result"><div class="shell"><div class="section-head"><div><p class="eyebrow">Step 2 · Generated output</p><h2>Your created plan</h2></div><p class="section-note">The plan and checklist update together. Times include approximate local transit but not unexpected queues, delays, or getting lost in a large station.</p></div>
+<div class="output-grid"><article class="panel" id="planResult"><div class="output-empty">Add blocks above, then press <strong>Create</strong>.</div></article><aside class="panel" id="todoPanel"><div class="panel-head"><div><h3>To-do + bring</h3><p>Generated from the selected blocks</p></div></div><div class="output-empty">Your checklist will appear with the plan.</div></aside></div>
+<div id="analysisResult" aria-live="polite"></div>
+</div></section>
+</main>
+<footer><div class="shell"><span>Tokyo planning estimates · updated Nov 30, 2026</span><span>Choices stay in this browser · exact lodging details stay private</span></div></footer>
+<script>
+var spots=[
+{id:"sensoji",name:"Sensō-ji + Nakamise",district:"Asakusa",bearing:"NE",base:28,x:4,y:1,visit:100,open:6.5,close:17,slot:1,cash:1800,hours:"Main Hall 6:30–17:00",note:"Best before the midday crowds; grounds remain accessible later.",link:"https://www.senso-ji.jp/visit/"},
+{id:"ueno",name:"Ueno Park + Ameyoko",district:"Ueno",bearing:"N",base:18,x:3,y:2,visit:90,open:8,close:20,slot:1.5,cash:1800,hours:"Outdoor / market hours vary",note:"A flexible outdoor-and-market bridge between Asakusa and BOOKOFF."},
+{id:"bookoff",name:"BOOKOFF PLUS Ueno Hirokoji",district:"Ueno",bearing:"N",base:19,x:3,y:2,visit:90,open:10,close:22,slot:3,cash:0,hours:"10:00–22:00",note:"Large secondhand stop with books and other categories.",link:"https://www.bookoff.co.jp/inbound/shop20468.html"},
+{id:"rengatei",name:"Rengatei omurice",district:"Ginza",bearing:"S",base:12,x:1,y:4,visit:70,open:11.25,close:21,slot:2,cash:2800,hours:"Lunch 11:15–15:00 · dinner 17:30–21:00",closed:[0],split:true,note:"Classic yoshoku omurice—not curry. Walk-in only; allow extra queue time.",link:"https://www.ginzara.mom/en/?p=894"},
+{id:"uniqlo",name:"UNIQLO Ginza flagship",district:"Ginza",bearing:"S",base:14,x:1,y:4,visit:90,open:11,close:21,slot:3,cash:0,hours:"11:00–21:00",note:"Twelve-floor global flagship; keep purchase budget separate.",link:"https://www.uniqlo.com/jp/ja/contents/feature/ginza/"},
+{id:"muji",name:"MUJI Ginza flagship",district:"Ginza",bearing:"S",base:10,x:1,y:4,visit:75,open:11,close:21,slot:3,cash:0,hours:"11:00–21:00",note:"World flagship and a natural pairing with Rengatei / UNIQLO.",link:"https://www.muji.com/flagship/ginza/"},
+{id:"eastgardens",name:"Imperial Palace East Gardens",district:"Marunouchi",bearing:"NW",base:14,x:1,y:2,visit:90,open:9,close:16.5,slot:1,cash:0,hours:"Usually 09:00–16:30 in winter",closed:[1,5],note:"Daylight-first stop; normally closed Monday and Friday.",link:"https://www.kunaicho.go.jp/e-event/higashigyoen02.html"},
+{id:"meiji",name:"Meiji Jingu",district:"Harajuku",bearing:"W",base:26,x:-3,y:3,visit:90,open:6.67,close:16.17,slot:1,cash:500,hours:"Daylight hours; winter closing is early",note:"Quietest early. Closing time changes by month.",link:"https://www.meijijingu.or.jp/en/"},
+{id:"shibuyasky",name:"SHIBUYA SKY",district:"Shibuya",bearing:"SW",base:27,x:-3,y:5,visit:90,open:10,close:22.5,slot:4,cash:3000,hours:"Timed entry · 10:00–22:30",reservation:"required",reservationLabel:"Book SHIBUYA SKY timed entry",reservationUrl:"https://www.shibuya-scramble-square.com/sky/ticket/",note:"Reserve a sunset-area slot early; rooftop may close in bad weather."},
+{id:"karaoke",name:"Karaoke (BIG ECHO)",district:"Flexible branch",bearing:"Varies",base:15,x:1,y:4,visit:120,open:11,close:23.5,slot:5,cash:3500,hours:"Best after shopping / evening",reservation:"recommended",reservationLabel:"Reserve karaoke if visiting at peak time",reservationUrl:"https://big-echo.jp/",note:"Daytime is cheaper; evening is easiest to place after shops close."},
+{id:"tokyotower",name:"Tokyo Tower / Zojo-ji",district:"Minato",bearing:"SW",base:24,x:0,y:6,visit:110,open:9,close:22.5,slot:4,cash:1600,hours:"Tower 09:00–22:30",reservation:"optional",reservationLabel:"Optional: buy Tokyo Tower tickets",reservationUrl:"https://www.tokyotower.co.jp/en/ticket/",note:"Good near dusk; outdoor portions are weather-sensitive."},
+{id:"metrogov",name:"Tokyo Metropolitan Government view",district:"Shinjuku",bearing:"W",base:28,x:-4,y:2,visit:75,open:9.5,close:22,slot:4.5,cash:0,hours:"Free observatory; hours vary",note:"Free skyline alternative; check same-day closures.",link:"https://www.yokoso.metro.tokyo.lg.jp/en/tenbou/"}
+];
+var draft=[],draggedId=null,lastPlan=null;
+var pool=document.getElementById("spotPool"),box=document.getElementById("planBox");
+function storageGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function storageSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function byId(id){return spots.filter(function(s){return s.id===id})[0]}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]})}
+function cardFor(spot,inDraft){
+ var card=document.createElement("div");card.className="spot-card";card.draggable=true;card.dataset.id=spot.id;card.tabIndex=0;
+ card.innerHTML='<span class="handle" aria-hidden="true">⠿</span><div><div class="spot-name">'+escapeHtml(spot.name)+'</div><div class="spot-meta"><span class="mini-pill">~'+spot.base+' min from base</span><span class="mini-pill bearing">'+escapeHtml(spot.bearing)+'</span><span class="mini-pill hours">'+escapeHtml(spot.hours)+'</span></div></div><button class="move-button" type="button" aria-label="'+(inDraft?"Remove ":"Add ")+escapeHtml(spot.name)+'">'+(inDraft?"−":"+")+'</button>';
+ card.addEventListener("dragstart",function(){draggedId=spot.id;card.classList.add("dragging")});
+ card.addEventListener("dragend",function(){draggedId=null;card.classList.remove("dragging");document.querySelectorAll(".drag-over").forEach(function(n){n.classList.remove("drag-over")})});
+ card.querySelector("button").addEventListener("click",function(){inDraft?removeSpot(spot.id):addSpot(spot.id)});
+ if(inDraft){card.addEventListener("dragover",function(e){e.preventDefault()});card.addEventListener("drop",function(e){e.preventDefault();if(!draggedId)return;var from=draft.indexOf(draggedId),to=draft.indexOf(spot.id);if(from<0){addSpot(draggedId,to)}else{draft.splice(from,1);to=draft.indexOf(spot.id);draft.splice(to,0,draggedId);saveAndRender()}})}
+ return card
+}
+function render(){
+ pool.innerHTML="";box.innerHTML="";
+ spots.filter(function(s){return draft.indexOf(s.id)===-1}).forEach(function(s){pool.appendChild(cardFor(s,false))});
+ draft.forEach(function(id){var s=byId(id);if(s)box.appendChild(cardFor(s,true))});
+ if(!pool.children.length)pool.innerHTML='<div class="empty">Every block is in tomorrow’s box.</div>';
+ if(!draft.length)box.innerHTML='<div class="empty">Drag places here to build tomorrow.<br>You can also tap + on any block.</div>';
+ document.getElementById("poolCount").textContent=spots.length-draft.length;document.getElementById("draftCount").textContent=draft.length
+}
+function saveAndRender(){storageSet("japan-tomorrow-draft",JSON.stringify(draft));render()}
+function addSpot(id,index){if(draft.indexOf(id)!==-1)return;if(typeof index==="number")draft.splice(index,0,id);else draft.push(id);saveAndRender()}
+function removeSpot(id){draft=draft.filter(function(x){return x!==id});saveAndRender()}
+function setupDrop(target,mode){
+ target.addEventListener("dragover",function(e){e.preventDefault();target.classList.add("drag-over")});
+ target.addEventListener("dragleave",function(e){if(!target.contains(e.relatedTarget))target.classList.remove("drag-over")});
+ target.addEventListener("drop",function(e){e.preventDefault();target.classList.remove("drag-over");if(!draggedId)return;mode==="add"?addSpot(draggedId):removeSpot(draggedId)})
+}
+setupDrop(box,"add");setupDrop(pool,"remove");
+function tomorrowTokyo(){
+ var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),o={};
+ parts.forEach(function(p){o[p.type]=p.value});var d=new Date(Date.UTC(+o.year,+o.month-1,+o.day+1));
+ return d.toISOString().slice(0,10)
+}
+var dateInput=document.getElementById("planDate"),timeInput=document.getElementById("startTime"),weatherInput=document.getElementById("weather"),paceInput=document.getElementById("pace");
+dateInput.value=storageGet("japan-tomorrow-date")||tomorrowTokyo();timeInput.value=storageGet("japan-tomorrow-start")||"09:00";weatherInput.value=storageGet("japan-tomorrow-weather")||"unknown";paceInput.value=storageGet("japan-tomorrow-pace")||"normal";
+[dateInput,timeInput,weatherInput,paceInput].forEach(function(input){input.addEventListener("change",function(){storageSet("japan-tomorrow-date",dateInput.value);storageSet("japan-tomorrow-start",timeInput.value);storageSet("japan-tomorrow-weather",weatherInput.value);storageSet("japan-tomorrow-pace",paceInput.value);if(lastPlan)createPlan()})});
+function minutesFromTime(t){var p=t.split(":");return +p[0]*60+(+p[1])}
+function clock(m){m=Math.round(m);var h=Math.floor(m/60)%24,min=m%60;return String(h).padStart(2,"0")+":"+String(min).padStart(2,"0")}
+function dayOfWeek(){return new Date(dateInput.value+"T00:00:00Z").getUTCDay()}
+function transit(a,b){if(!a)return b.base;var n=10+Math.abs(a.x-b.x)*5+Math.abs(a.y-b.y)*3;if(a.district===b.district)n=8;return Math.max(8,Math.min(45,Math.round(n)))}
+function adjustedVisit(s){var factor={relaxed:1.18,normal:1,fast:.82}[paceInput.value]||1;return Math.round(s.visit*factor/5)*5}
+function nextOpening(s,arrival){
+ var open=s.open*60,close=s.close*60,dow=dayOfWeek();
+ if(s.closed&&s.closed.indexOf(dow)!==-1)return {time:arrival,closed:true};
+ if(s.split){
+  var lunchClose=15*60,dinnerOpen=17.5*60;
+  if(arrival<open)return {time:open};
+  if(arrival>=lunchClose&&arrival<dinnerOpen)return {time:dinnerOpen};
+  if(arrival>=close)return {time:arrival,late:true};
+  return {time:arrival}
+ }
+ if(arrival<open)return {time:open};
+ if(arrival>=close)return {time:arrival,late:true};
+ return {time:arrival}
+}
+function buildPlan(){
+ var items=draft.map(byId).filter(Boolean),current=minutesFromTime(timeInput.value),prev=null,rows=[],warnings=[];
+ items.forEach(function(s){
+  var ride=transit(prev,s),depart=current,arrival=current+ride,opening=nextOpening(s,arrival);
+  if(opening.closed)warnings.push(s.name+" is normally closed on this weekday.");
+  if(opening.late)warnings.push(s.name+" may be closed by the estimated arrival time.");
+  if(opening.time>arrival)warnings.push("There is a "+(opening.time-arrival)+"-minute wait before "+s.name+" opens.");
+  current=opening.time;var start=current,duration=adjustedVisit(s),end=start+duration;
+  if(end>s.close*60&&!opening.closed)warnings.push(s.name+" runs past its listed closing time.");
+  rows.push({spot:s,depart:depart,arrival:arrival,start:start,end:end,ride:ride,wait:Math.max(0,start-arrival)});
+  current=end;prev=s
+ });
+ return {items:items,rows:rows,start:minutesFromTime(timeInput.value),end:current,warnings:warnings}
+}
+function formatDate(){
+ var d=new Date(dateInput.value+"T00:00:00Z");
+ return new Intl.DateTimeFormat("en-US",{weekday:"long",month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(d)
+}
+function createPlan(){
+ if(!draft.length){document.getElementById("planResult").innerHTML='<div class="output-empty">The tomorrow box is empty. Add at least one place first.</div>';document.getElementById("todoPanel").innerHTML='<div class="panel-head"><div><h3>To-do + bring</h3><p>Generated from the selected blocks</p></div></div><div class="output-empty">Nothing selected yet.</div>';return}
+ lastPlan=buildPlan();var p=lastPlan,total=p.end-p.start;
+ var rows=p.rows.map(function(r){return '<div class="timeline-row"><div class="timeline-time">'+clock(r.start)+'</div><div class="timeline-line"></div><div class="timeline-copy"><b>'+escapeHtml(r.spot.name)+'</b><span>'+escapeHtml(r.spot.district)+' · until '+clock(r.end)+' · about '+adjustedVisit(r.spot)+' min</span><span class="transit-note">Leave previous stop '+clock(r.depart)+' · '+r.ride+' min transit'+(r.wait?" · "+r.wait+" min opening-time wait":"")+'</span></div></div>'}).join("");
+ document.getElementById("planResult").innerHTML='<div class="result-title"><div><p class="eyebrow">Created itinerary</p><h3>'+escapeHtml(formatDate())+'</h3><p>Starts from the neutral Tokyo Station base at '+clock(p.start)+' · ends around '+clock(p.end)+'</p></div><span class="day-length">'+Math.floor(total/60)+'h '+total%60+'m total</span></div><div class="timeline">'+rows+'</div><div class="sources"><strong>Planning note:</strong> add 10–20 minutes of buffer for major stations and queues. Use live transit directions on the day.</div>';
+ renderTodo(p);storageSet("japan-tomorrow-created","1")
+}
+function yen(n){return "¥"+Math.round(n).toLocaleString("en-US")}
+function renderTodo(p){
+ var transitBudget=(p.items.length+1)*260,cashSpend=p.items.reduce(function(sum,s){return sum+s.cash},0),cash=Math.max(10000,Math.ceil((transitBudget+cashSpend)*1.3/1000)*1000);
+ var todos=[];
+ p.items.forEach(function(s){if(s.reservation){todos.push('<label class="todo-item"><input type="checkbox"><span><strong>'+(s.reservation==="required"?"Reserve: ":"Recommended: ")+'</strong><a href="'+s.reservationUrl+'" target="_blank" rel="noopener">'+escapeHtml(s.reservationLabel)+' ↗</a></span></label>')}});
+ if(p.items.some(function(s){return s.id==="rengatei"}))todos.push('<label class="todo-item"><input type="checkbox"><span><strong>Queue plan:</strong> Rengatei is walk-in only; keep 30–60 minutes of slack.</span></label>');
+ todos.push('<label class="todo-item"><input type="checkbox"><span><strong>Bring:</strong> Suica / PASMO (or phone wallet) loaded with at least '+yen(Math.ceil(transitBudget/1000)*1000)+'.</span></label>');
+ todos.push('<label class="todo-item"><input type="checkbox"><span><strong>Bring:</strong> charged phone, power bank, comfortable shoes, and passport if using tax-free shopping.</span></label>');
+ if(weatherInput.value==="rain")todos.push('<label class="todo-item"><input type="checkbox"><span><strong>Bring:</strong> umbrella and a water-resistant layer—the forecast is set to rain.</span></label>');
+ else if(weatherInput.value==="snow")todos.push('<label class="todo-item"><input type="checkbox"><span><strong>Bring:</strong> umbrella, warm layer, gloves, and shoes with grip—the forecast is set to snow / ice.</span></label>');
+ else if(weatherInput.value==="unknown")todos.push('<label class="todo-item"><input type="checkbox"><span><strong>Weather:</strong> <a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=130000" target="_blank" rel="noopener">check the JMA Tokyo forecast ↗</a>, then update the forecast selector above.</span></label>');
+ todos.push('<label class="todo-item"><input type="checkbox"><span><strong>Before leaving:</strong> verify same-day hours and the live route to the first stop.</span></label>');
+ var reservations=p.items.filter(function(s){return s.reservation}).length;
+ document.getElementById("todoPanel").innerHTML='<div class="panel-head"><div><h3>To-do + bring</h3><p>'+reservations+' reservation item'+(reservations===1?"":"s")+' · cash excludes optional shopping</p></div></div><div class="budget"><b>Budget: '+yen(cash)+' cash</b><span>Transit + listed food/admission + 30% buffer. Add your UNIQLO, MUJI, and BOOKOFF shopping budget separately; cards are preferable for larger purchases.</span></div><div class="todo-list">'+todos.join("")+'</div>'
+}
+function rearrange(){
+ if(!draft.length)return;
+ var selected=draft.map(byId).filter(Boolean),hasGinza=selected.some(function(s){return s.district==="Ginza"});
+ selected.sort(function(a,b){
+  var as=a.slot,bs=b.slot;
+  if(a.id==="rengatei")as=2;if(b.id==="rengatei")bs=2;
+  if(hasGinza&&a.district==="Ginza"&&a.id!=="rengatei")as=3;
+  if(hasGinza&&b.district==="Ginza"&&b.id!=="rengatei")bs=3;
+  return as-bs||a.x-b.x||a.y-b.y
+ });
+ draft=selected.map(function(s){return s.id});saveAndRender();createPlan();examine()
+}
+function examine(){
+ if(!draft.length){document.getElementById("analysisResult").innerHTML='<div class="analysis"><h3>Reality check</h3><p>The box is empty, so there is nothing to examine yet.</p></div>';return}
+ var p=buildPlan(),total=p.end-p.start,jumps=0,prev=null;
+ p.items.forEach(function(s){if(prev&&transit(prev,s)>=30)jumps++;prev=s});
+ var notes=[],level="good",label="Realistic";
+ if(p.items.length>5){notes.push("This is a crowded Tokyo day: "+p.items.length+" stops. Consider keeping the top 4–5.");level="warn";label="Ambitious"}
+ else notes.push(p.items.length+" stops is a workable count for a full day.");
+ if(total>720){notes.push("The estimate is over 12 hours before delay buffer. Remove a stop or start earlier.");level="warn";label="Too full"}
+ else if(total>600){notes.push("The estimate is "+Math.floor(total/60)+"h "+total%60+"m. It is possible, but not relaxed.");level="warn";if(label==="Realistic")label="Full day"}
+ else notes.push("Estimated plan length is "+Math.floor(total/60)+"h "+total%60+"m, leaving some recovery margin.");
+ if(jumps)notes.push(jumps+" long cross-city jump"+(jumps===1?" is":"s are")+" built in. Rearrange can reduce backtracking.");
+ else notes.push("District order is reasonably compact.");
+ if(p.warnings.length){level="warn";label="Needs adjustment";p.warnings.forEach(function(w){notes.push(w)})}
+ if(p.items.some(function(s){return s.id==="rengatei"}))notes.push("Rengatei can have a queue and does not take reservations; preserve 30–60 minutes beyond the generated estimate.");
+ if(p.items.some(function(s){return s.id==="shibuyasky"}))notes.push("SHIBUYA SKY needs a timed ticket; the generated time does not override the reservation slot.");
+ if(weatherInput.value==="rain"&&p.items.some(function(s){return ["sensoji","ueno","eastgardens","meiji","shibuyasky","tokyotower"].indexOf(s.id)!==-1})){level="warn";label="Weather-sensitive";notes.push("Rain affects at least one outdoor stop. Keep BOOKOFF, Ginza shopping, or karaoke as the fallback.")}
+ document.getElementById("analysisResult").innerHTML='<div class="analysis"><span class="verdict '+level+'">'+label+'</span><h3>Reality check</h3><ul>'+notes.map(function(n){return "<li>"+escapeHtml(n)+"</li>"}).join("")+'</ul></div>'
+}
+document.getElementById("createPlan").addEventListener("click",function(){createPlan();document.getElementById("result").scrollIntoView({behavior:"smooth"})});
+document.getElementById("rearrangePlan").addEventListener("click",rearrange);
+document.getElementById("examinePlan").addEventListener("click",function(){examine();document.getElementById("analysisResult").scrollIntoView({behavior:"smooth",block:"center"})});
+document.getElementById("retryPlan").addEventListener("click",function(){draft=[];lastPlan=null;saveAndRender();document.getElementById("planResult").innerHTML='<div class="output-empty">Add blocks above, then press <strong>Create</strong>.</div>';document.getElementById("todoPanel").innerHTML='<div class="panel-head"><div><h3>To-do + bring</h3><p>Generated from the selected blocks</p></div></div><div class="output-empty">Your checklist will appear with the plan.</div>';document.getElementById("analysisResult").innerHTML="";storageSet("japan-tomorrow-created","")});
+try{var savedDraft=JSON.parse(storageGet("japan-tomorrow-draft")||"[]");draft=savedDraft.filter(function(id){return Boolean(byId(id))})}catch(e){draft=[]}
+render();
+if(storageGet("japan-tomorrow-created")==="1"&&draft.length)createPlan();
+var theme=document.getElementById("themeToggle"),savedTheme=storageGet("japan-dashboard-theme");if(savedTheme)document.documentElement.dataset.theme=savedTheme;theme.addEventListener("click",function(){var next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;storageSet("japan-dashboard-theme",next)});
+</script>
+</body>
+</html>

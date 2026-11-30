@@ -18,6 +18,7 @@ required.
 ```
 index.html              landing page, links to each plan
 travel/japan/index.html             Japan 2026 public trip outline and major to-do list
+travel/japan/tomorrow/index.html     Interactive, browser-local Tokyo day planner
 travel/japan/tokyo-stay/index.html  General Tokyo neighborhood planning
 travel/japan/karaoke/index.html     General karaoke research
 ```
