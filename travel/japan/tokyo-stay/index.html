@@ -19,12 +19,10 @@
 <footer><div class="shell">Public lodging shortlist · updated Nov 30, 2026 · exact reservation details are never published</div></footer>
 <script>
 var areas=[
-{name:"Akasaka / Akasaka-Mitsuke",type:"nightlife calm",verdict:"Best overall balance",desc:"Late food, central transit, and a polished evening atmosphere. Often above the target budget.",scores:[5,5,5,2],budget:"Borderline"},
-{name:"Ueno / Okachimachi",type:"value nightlife",verdict:"Best value + Sendai logistics",desc:"Affordable food, late options, and direct Shinkansen access from Ueno. Some blocks stay busy late.",scores:[4,5,4,5],budget:"Best chance"},
-{name:"Shinjuku West / South",type:"nightlife",verdict:"Maximum convenience",desc:"Excellent transit and nearly all-hours activity, with calmer blocks west and south of the station.",scores:[4,5,5,1],budget:"Unlikely"},
-{name:"Ikebukuro East",type:"value nightlife",verdict:"Value + energetic evenings",desc:"Affordable dining, entertainment, and strong transit. Prefer the east side for this trip profile.",scores:[4,5,5,4],budget:"Possible"},
-{name:"Ebisu",type:"calm",verdict:"Calmer, nicer evenings",desc:"Restaurants and a residential feel near Shibuya and Minato, but typically the highest prices here.",scores:[5,3,4,1],budget:"Least likely"},
-{name:"Shinbashi",type:"nightlife",verdict:"Practical late-night food",desc:"Central for Minato and Chiyoda with strong late dining. More businesslike on weekends.",scores:[4,5,5,2],budget:"Borderline"}
+{name:"Shinjuku",type:"nightlife",verdict:"Transit hub + nightlife",desc:"A major transit hub with late dining and nightlife. Best for travelers who prioritize convenience and activity.",scores:[4,5,5,3],budget:"Compare rates"},
+{name:"Tokyo Station / Marunouchi",type:"calm",verdict:"Best for Shinkansen access",desc:"Clean, central, and practical for intercity rail. A strong option for the Sendai and Kyoto travel days.",scores:[5,3,5,2],budget:"Compare rates"},
+{name:"Asakusa",type:"value calm",verdict:"Traditional + often better value",desc:"A quieter, more traditional-feeling base with straightforward city transit and a potentially lower-cost stay.",scores:[4,3,3,4],budget:"Compare rates"},
+{name:"Shibuya",type:"nightlife",verdict:"Young, lively base",desc:"A lively option near the first full Tokyo day, with abundant dining and late activity but a louder atmosphere.",scores:[3,5,4,2],budget:"Compare rates"}
 ];
 var labels=["Comfort","Late options","Transit","Budget"],grid=document.getElementById("grid");
 areas.forEach(function(a,i){var card=document.createElement("article");card.className="area-card";card.dataset.type=a.type;var scores=a.scores.map(function(s,j){return '<div class="score"><span>'+labels[j]+'</span><span class="bar"><i style="--score:'+s+'"></i></span><b>'+s+'</b></div>'}).join("");card.innerHTML='<span class="rank">0'+(i+1)+'</span><p class="eyebrow">'+a.verdict+'</p><h3>'+a.name+'</h3><p>'+a.desc+'</p><div class="scores">'+scores+'</div><span class="pill">Budget fit: '+a.budget+'</span>';grid.appendChild(card)});
